@@ -1,0 +1,85 @@
+<div class="admin-add">
+  <div class="header">
+    <h2>Add New Admin</h2>
+    <a routerLink="/dashboard/admins" class="btn-back">← Back to Admins</a>
+  </div>
+
+  <div class="form-card">
+    <form [formGroup]="adminForm" (ngSubmit)="onSubmit()">
+      @if (errorMessage) {
+        <div class="error-message">{{ errorMessage }}</div>
+      }
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="civility">Civility</label>
+          <select id="civility" formControlName="civility">
+            <option value="">Select...</option>
+            @for (civ of civilities; track civ) {
+              <option [value]="civ">{{ civ }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="first_name">First Name *</label>
+          <input type="text" id="first_name" formControlName="first_name" />
+        </div>
+        <div class="form-group">
+          <label for="last_name">Last Name *</label>
+          <input type="text" id="last_name" formControlName="last_name" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" formControlName="email" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="text" id="phone" formControlName="phone" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="role">Role *</label>
+          <select id="role" formControlName="role">
+            <option value="">Select Role...</option>
+            @for (role of roles; track role) {
+              <option [value]="role">{{ role | titlecase }}</option>
+            }
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="status">Status *</label>
+          <select id="status" formControlName="status">
+            @for (status of statuses; track status) {
+              <option [value]="status">{{ status | titlecase }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="password">Password *</label>
+          <input type="password" id="password" formControlName="password" />
+          @if (adminForm.get('password')?.invalid && adminForm.get('password')?.touched) {
+            <span class="field-error">Password must be at least 6 characters</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" (click)="router.navigate(['/dashboard/admins'])" class="btn-cancel">Cancel</button>
+        <button type="submit" [disabled]="adminForm.invalid || isLoading" class="btn-submit">
+          {{ isLoading ? 'Creating...' : 'Create Admin' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

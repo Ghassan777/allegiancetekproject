@@ -1,0 +1,96 @@
+<div class="complex-add">
+  <div class="header">
+    <h2>Add New Residential Complex</h2>
+    <a routerLink="/dashboard/complexes" class="btn-back">← Back to Complexes</a>
+  </div>
+
+  <div class="form-card">
+    <form [formGroup]="complexForm" (ngSubmit)="onSubmit()">
+      @if (errorMessage) {
+        <div class="error-message">{{ errorMessage }}</div>
+      }
+
+      <h3>Complex Information</h3>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="identity">Identity *</label>
+          <input type="text" id="identity" formControlName="identity" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="address">Address</label>
+          <input type="text" id="address" formControlName="address" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="campaign_info">Campaign Info</label>
+          <textarea id="campaign_info" formControlName="campaign_info" rows="3"></textarea>
+        </div>
+      </div>
+
+      <div class="form-row checkbox-row">
+        <label>
+          <input type="checkbox" formControlName="create_admin" (change)="onCreateAdminChange()" />
+          Create Complex Admin
+        </label>
+      </div>
+
+      @if (createAdmin) {
+        <h3>Admin Information</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="admin_civility">Civility</label>
+            <select id="admin_civility" formControlName="admin_civility">
+              <option value="">Select...</option>
+              @for (civ of civilities; track civ) {
+                <option [value]="civ">{{ civ }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="admin_first_name">First Name *</label>
+            <input type="text" id="admin_first_name" formControlName="admin_first_name" />
+          </div>
+          <div class="form-group">
+            <label for="admin_last_name">Last Name *</label>
+            <input type="text" id="admin_last_name" formControlName="admin_last_name" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="admin_email">Email *</label>
+            <input type="email" id="admin_email" formControlName="admin_email" />
+          </div>
+          <div class="form-group">
+            <label for="admin_phone">Phone</label>
+            <input type="text" id="admin_phone" formControlName="admin_phone" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="admin_password">Password *</label>
+            <input type="password" id="admin_password" formControlName="admin_password" />
+          </div>
+        </div>
+      }
+
+      <div class="form-actions">
+        <button type="button" (click)="router.navigate(['/dashboard/complexes'])" class="btn-cancel">Cancel</button>
+        <button type="submit" [disabled]="complexForm.invalid || isLoading" class="btn-submit">
+          {{ isLoading ? 'Creating...' : 'Create Complex' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

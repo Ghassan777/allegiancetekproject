@@ -1,0 +1,65 @@
+<div class="building-list">
+  <div class="header">
+    <h2>Buildings</h2>
+    @if (authService.hasRole('super_admin', 'complex_admin')) {
+      <a routerLink="add" class="btn-add">+ Add Building</a>
+    }
+  </div>
+
+  <div class="filter-box">
+    <label for="complexFilter">Filter by Complex:</label>
+    <select id="complexFilter" [(ngModel)]="selectedComplexId" (change)="onFilterChange()">
+      <option [ngValue]="null">All Complexes</option>
+      @for (complex of complexes; track complex.id) {
+        <option [ngValue]="complex.id">{{ complex.identity }}</option>
+      }
+    </select>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading">Loading...</div>
+  } @else {
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Complex</th>
+            <th>Admin</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (building of buildings; track building.id) {
+            <tr>
+              <td>{{ building.name }}</td>
+              <td>{{ building.complex || '-' }}</td>
+              <td>
+                @if (building.admin) {
+                  {{ building.admin.first_name }} {{ building.admin.last_name }}
+                } @else {
+                  -
+                }
+              </td>
+              <td>
+                @if (authService.hasRole('super_admin', 'complex_admin')) {
+                  <button (click)="deleteBuilding(building)" class="btn-delete">Delete</button>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="no-data">No buildings found</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <button (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+      <span>Page {{ currentPage }} of {{ totalPages }} ({{ total }} total)</span>
+      <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+    </div>
+  }
+</div>

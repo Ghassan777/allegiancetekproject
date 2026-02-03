@@ -1,0 +1,40 @@
+<div class="dashboard-layout">
+  <nav class="sidebar">
+    <div class="logo">
+      <h2>AllegianceTek</h2>
+    </div>
+    
+    <ul class="nav-menu">
+      <li>
+        <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+          Dashboard
+        </a>
+      </li>
+      <li>
+        <a routerLink="/dashboard/admins" routerLinkActive="active">
+          Admins
+        </a>
+      </li>
+      <li>
+        <a routerLink="/dashboard/complexes" routerLinkActive="active">
+          Residential Complexes
+        </a>
+      </li>
+      <li>
+        <a routerLink="/dashboard/buildings" routerLinkActive="active">
+          Buildings
+        </a>
+      </li>
+    </ul>
+    
+    <div class="user-info">
+      <p>{{ authService.getCurrentUser()?.first_name }} {{ authService.getCurrentUser()?.last_name }}</p>
+      <span class="role">{{ authService.getCurrentUser()?.role | titlecase }}</span>
+      <button (click)="logout()" class="logout-btn">Logout</button>
+    </div>
+  </nav>
+  
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

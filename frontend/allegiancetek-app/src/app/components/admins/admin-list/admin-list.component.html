@@ -1,0 +1,65 @@
+<div class="admin-list">
+  <div class="header">
+    <h2>Admins</h2>
+    @if (authService.isSuperAdmin()) {
+      <a routerLink="add" class="btn-add">+ Add Admin</a>
+    }
+  </div>
+
+  <div class="search-box">
+    <input 
+      type="text" 
+      [(ngModel)]="searchTerm" 
+      placeholder="Search by name, email, or phone..."
+      (keyup.enter)="onSearch()"
+    />
+    <button (click)="onSearch()">Search</button>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading">Loading...</div>
+  } @else {
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Role</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (admin of admins; track admin.id) {
+            <tr>
+              <td>{{ admin.civility }} {{ admin.first_name }} {{ admin.last_name }}</td>
+              <td>{{ admin.email }}</td>
+              <td>{{ admin.phone || '-' }}</td>
+              <td>
+                <span class="badge" [ngClass]="getRoleBadgeClass(admin.role)">
+                  {{ admin.role | titlecase }}
+                </span>
+              </td>
+              <td>
+                <span class="status" [class.active]="admin.status === 'active'">
+                  {{ admin.status | titlecase }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="no-data">No admins found</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <button (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+      <span>Page {{ currentPage }} of {{ totalPages }} ({{ total }} total)</span>
+      <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+    </div>
+  }
+</div>

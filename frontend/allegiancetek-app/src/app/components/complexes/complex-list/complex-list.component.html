@@ -1,0 +1,98 @@
+<div class="complex-list">
+  <div class="header">
+    <h2>Residential Complexes</h2>
+    @if (authService.hasRole('super_admin', 'complex_admin')) {
+      <a routerLink="add" class="btn-add">+ Add Complex</a>
+    }
+  </div>
+
+  <div class="search-box">
+    <input 
+      type="text" 
+      [(ngModel)]="searchTerm" 
+      placeholder="Search by identity or address..."
+      (keyup.enter)="onSearch()"
+    />
+    <button (click)="onSearch()">Search</button>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading">Loading...</div>
+  } @else {
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Identity</th>
+            <th>Address</th>
+            <th>Admin</th>
+            <th>Buildings</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (complex of complexes; track complex.id) {
+            <tr>
+              <td>{{ complex.identity }}</td>
+              <td>{{ complex.address || '-' }}</td>
+              <td>
+                @if (complex.admin) {
+                  {{ complex.admin.first_name }} {{ complex.admin.last_name }}
+                } @else {
+                  -
+                }
+              </td>
+              <td>{{ complex.buildings?.length || 0 }}</td>
+              <td>
+                <button (click)="viewDetails(complex)" class="btn-view">View</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="no-data">No residential complexes found</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <button (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+      <span>Page {{ currentPage }} of {{ totalPages }} ({{ total }} total)</span>
+      <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+    </div>
+  }
+
+  @if (selectedComplex) {
+    <div class="modal-overlay" (click)="closeDetails()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>{{ selectedComplex.identity }}</h3>
+          <button (click)="closeDetails()" class="btn-close">×</button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Address:</strong> {{ selectedComplex.address || 'N/A' }}</p>
+          <p><strong>Campaign Info:</strong> {{ selectedComplex.campaign_info || 'N/A' }}</p>
+          <p><strong>Admin:</strong> 
+            @if (selectedComplex.admin) {
+              {{ selectedComplex.admin.first_name }} {{ selectedComplex.admin.last_name }} ({{ selectedComplex.admin.email }})
+            } @else {
+              N/A
+            }
+          </p>
+          
+          <h4>Buildings ({{ selectedComplex.buildings?.length || 0 }})</h4>
+          @if (selectedComplex.buildings && selectedComplex.buildings.length > 0) {
+            <ul class="buildings-list">
+              @for (building of selectedComplex.buildings; track building.id) {
+                <li>{{ building.name }}</li>
+              }
+            </ul>
+          } @else {
+            <p class="no-buildings">No buildings in this complex</p>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>
